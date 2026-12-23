@@ -1,0 +1,2657 @@
+{
+  "tools": [
+    {
+      "name": "resolve_unit_id",
+      "title": "煤矿（单位）名称转ID",
+      "description": "名称→ID：查【煤矿（单位）】的内部 Id，供其它接口的 unitId / unitIds 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "煤矿（单位）名称关键词，如\"名称片段\"；省略则返回前 30 条"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_staff_id",
+      "title": "人员（员工）名称转ID",
+      "description": "名称→ID：查【人员（员工）】的内部 Id，供其它接口的 staffIds / staffId 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "人员（员工）名称关键词，如\"张三\"；省略则返回前 30 条"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_depart_id",
+      "title": "部门（组织机构）名称转ID",
+      "description": "名称→ID：查【部门（组织机构）】的内部 Id，供其它接口的 departIds 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "部门（组织机构）名称关键词，如\"名称片段\"；省略则返回前 30 条"
+          },
+          "unitId": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "可选，限定煤矿 Id，可先用 resolve_unit_id 查到"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_address_id",
+      "title": "地址（地点/巷道等场所）名称转ID",
+      "description": "名称→ID：查【地址（地点/巷道等场所）】的内部 Id，供其它接口的 addrId / addrIds / addrTypeIds 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "地址（地点/巷道等场所）名称关键词，如\"名称片段\"；省略则返回前 30 条"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_point_id",
+      "title": "监测点（测点）名称转ID",
+      "description": "名称→ID：查【监测点（测点）】的内部 Id，供其它接口的 pointIds 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "监测点（测点）名称关键词，如\"甲烷\"；省略则返回前 30 条"
+          },
+          "unitId": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "可选，限定煤矿 Id；省略时传 0，由 QueryBaseInfo 使用默认范围，无需先查煤矿"
+          },
+          "subSysId": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "可选，限定业务系统 Id，来自 resolve_subsystem_id"
+          },
+          "valueTypeId": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "可选，限定监测点类型 Id，来自 resolve_value_type_id"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_value_type_id",
+      "title": "监测点类型名称转ID",
+      "description": "名称→ID：查【监测点类型】的内部 Id，供其它接口的 mValueTypeIds / valueTypeIds 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "监测点类型名称关键词，如\"名称片段\"；省略则返回前 30 条"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_subsystem_id",
+      "title": "业务系统（子系统）名称转ID",
+      "description": "名称→ID：查【业务系统（子系统）】的内部 Id，供其它接口的 subSysIds / subSysId 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "业务系统（子系统）名称关键词，如\"名称片段\"；省略则返回前 30 条"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_dev_class_id",
+      "title": "设备部件数据模型（对象模型）名称转ID",
+      "description": "名称→ID：查【设备部件数据模型（对象模型）】的内部 Id，供其它接口的 devClassId / devClassIds 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "设备部件数据模型（对象模型）名称关键词，如\"液泵对象\"；省略则返回前 30 条"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_dev_class_prop_id",
+      "title": "设备部件数据模型属性名称转ID",
+      "description": "名称→ID：查【设备部件数据模型属性】的内部 Id，供其它接口的 propId / propIds / cPropIds 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "设备部件数据模型属性名称关键词，如\"额定功率\"；省略则返回前 30 条"
+          },
+          "devClassId": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "可选，限定设备部件模型 Id，可先用 resolve_dev_class_id 查到（上游参数名 modelId）"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "resolve_except_reason_id",
+      "title": "监测异常原因类别名称转ID",
+      "description": "名称→ID：查【监测异常原因类别】的内部 Id，供其它接口的 异常原因类别 Id（本部署字典为空，暂未见下游入参） 参数使用。keyword 本地模糊匹配。返回 rows:[{id,name,note}]、最多 30 条；total 为命中数，truncated:true 须收窄条件；total=0 不得臆造 Id；ambiguous:true 须结合名称和 note 消歧。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "description": "监测异常原因类别名称关键词，如\"名称片段\"；省略则返回前 30 条"
+          },
+          "subSysId": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "可选，限定业务系统 Id，来自 resolve_subsystem_id"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "list_api_groups",
+      "title": "本域接口地图",
+      "description": "列出本专项可见的接口分组及只读接口数。本视图含主数据管理、安全管理 / 风险点与通讯联络（应急广播 / 电话）的只读接口。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "search_apis",
+      "title": "检索本域接口",
+      "description": "用中文关键词检索本专项可见的只读接口（多词空格分隔，任一命中即返回、命中越多排越前，建议每次一个核心词）。返回精简行含 url/method/参数名（星号必填）；调用前先 describe_api 看完整参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "中文关键词，如\"隐患\"\"煤矿 煤层\""
+          },
+          "group": {
+            "type": "string",
+            "description": "限定分组前缀，省略则本域全域"
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "返回条数，默认10"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "describe_api",
+      "title": "接口参数文档",
+      "description": "按 url 返回单个接口的完整参数文档（名称/类型/必填/默认值/中文说明）及请求方法。call_api 前必看。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "接口路径，必须来自 search_apis 结果"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "call_api",
+      "title": "调用接口（仅只读）",
+      "description": "调用本专项视图内的只读 WebAPI。url 必须在视图内（写类/隐藏/跨域接口已排除）；params 按 describe_api 文档填写（上游声明参数名），未声明参数被丢弃；必填缺失会报错列缺项，不发上游。回包已统一加工：该接口在方法库里登记过加工动作则自动套用（多条时默认取第一条，见 processed_actions），未登记则自动去全空列/折叠长文本/限行 50；需要原始数据时把 action 传 \"raw\"。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "接口路径，必须来自 search_apis"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            },
+            "description": "参数键值对，键名见 describe_api"
+          },
+          "action": {
+            "type": "string",
+            "description": "可选：指定套用哪个已登记加工动作（见 describe_api 的 processed_actions）；传 \"raw\" 不套用加工、只走通用安全网"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "describe_action",
+      "title": "查动作参数",
+      "description": "按域 + 动作名返回入参说明、返回形状和实际 tool 名。_resolve 仅供内部分派，其动作通过返回的 resolve_*_id 工具直接传参调用，不存在 _resolve 入口工具。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "mine",
+              "gas",
+              "geology",
+              "equipment",
+              "video",
+              "location",
+              "hazard",
+              "production",
+              "disaster",
+              "comms",
+              "emergency",
+              "dataops",
+              "_resolve"
+            ],
+            "description": "业务域 id"
+          },
+          "action": {
+            "type": "string",
+            "description": "动作名"
+          }
+        },
+        "required": [
+          "domain",
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "search_actions",
+      "title": "检索数据动作",
+      "description": "仅检索可查询的数据动作与参数入口；不返回回答场景、Skill 或个人偏好。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "mine",
+      "title": "煤矿信息",
+      "description": "【煤矿信息】煤矿 / 工作面 / 煤层 / 场景配置等主数据台账。关键词：煤矿信息、煤层信息、工作面信息、矿井、采区、场景配置、场景树。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "gas",
+      "title": "一通三防",
+      "description": "【一通三防】通风、瓦斯、粉尘、防灭火监测。关键词：瓦斯、CH4、CO2、一氧化碳、氧气、硫化氢、粉尘、风量、风速、风温、局扇、主扇、防火、灭火、注氮、DTS测温、瓦斯抽采、断电。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "geology",
+      "title": "地测防治水",
+      "description": "【地测防治水】地质测量、水文、顶板矿压、防治水。关键词：顶板、矿压、支柱阻力、离层、冲击地压、水文、涌水、水位、地质、含水层、地下水、水质、透明地质。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "equipment",
+      "title": "机电设备",
+      "description": "【机电设备】机电、运输设备运行状态。关键词：电流、电压、电机、水泵、综采、绞车、皮带、输送机、压风机、掘进机、采煤机、空压机、供电、变电所、开关、开机率、矿灯、架空人车。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "video",
+      "title": "AI视频",
+      "description": "【AI视频】AI 视频识别（人员/设备/场景图像识别与告警）。关键词：视频、AI识别、监控、抓拍、图像、违章识别、区域入侵。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "location",
+      "title": "人员车辆定位",
+      "description": "【人员车辆定位】人员定位30个核心接口：井下人员定位数据、区域和基站及部门工种职务人数、时长分布、区域配置、区域人数历史、员工轨迹、超员超时异常、考勤明细与日月统计、出勤人次和时长排行、员工台账聚合及部门职务定义；实时性须核对源时间。。关键词：人员、入井、出井、带班、领导、跟班、持证、定位、轨迹、超员、超定、超时、三违、车辆、卡号、工号、工种、职务、区域人员、基站附近、巷道人员、人员档案、定位接入。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "hazard",
+      "title": "隐患风险安全管理",
+      "description": "【隐患风险安全管理】隐患排查治理与风险分级管控。关键词：隐患、排查、整改、闭环、风险点、危险源、三违、高风险作业、双控、预防。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "production",
+      "title": "生产指标与运营",
+      "description": "【生产指标与运营】产量、进尺与生产经营指标。关键词：产量、进尺、钻尺、销售、煤量、消耗、单产、单耗、生产计划、掘进、回采。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "disaster",
+      "title": "灾害预警与安全态势",
+      "description": "【灾害预警与安全态势】五大自然灾害预警与安全态势。关键词：瓦斯灾害、火灾、水害、顶板灾害、矿压、粉尘爆炸、预警、安全态势、风险态势、融合预警。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "comms",
+      "title": "通讯联络",
+      "description": "【通讯联络】调度通讯、广播、井下通信。关键词：调度通讯、调度电话、广播、井下电话、无线通讯、5G、WIFI、应急广播、录音、通信系统。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "emergency",
+      "title": "应急救援",
+      "description": "【应急救援】应急预案、救援队伍与指挥处置。关键词：应急救援、应急预案、避险路线、救援队伍、事故、应急物资、安全出口、响应、处置、指挥。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "dataops",
+      "title": "数据质量运维管理",
+      "description": "【数据质量运维管理】数据质量与系统运维。关键词：数据质量、通讯中断、数据异常、运维、检修记录、校准、调优。用 action 指定动作、params 传参；不确定有哪些动作时 action 传 \"__list__\" 列本域动作，或先用 search_actions 跨域检索、describe_action 看参数。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "本域动作名；\"__list__\" 列出可用动作"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "动作参数，键名见 describe_action"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ],
+  "description": {
+    "domains": [
+      {
+        "id": "mine",
+        "title": "煤矿信息",
+        "desc": "煤矿 / 工作面 / 煤层 / 场景配置等主数据台账",
+        "keywords": [
+          "煤矿信息",
+          "煤层信息",
+          "工作面信息",
+          "矿井",
+          "采区",
+          "场景配置",
+          "场景树"
+        ]
+      },
+      {
+        "id": "gas",
+        "title": "一通三防",
+        "desc": "通风、瓦斯、粉尘、防灭火监测",
+        "keywords": [
+          "瓦斯",
+          "CH4",
+          "CO2",
+          "一氧化碳",
+          "氧气",
+          "硫化氢",
+          "粉尘",
+          "风量",
+          "风速",
+          "风温",
+          "局扇",
+          "主扇",
+          "防火",
+          "灭火",
+          "注氮",
+          "DTS测温",
+          "瓦斯抽采",
+          "断电"
+        ]
+      },
+      {
+        "id": "geology",
+        "title": "地测防治水",
+        "desc": "地质测量、水文、顶板矿压、防治水",
+        "keywords": [
+          "顶板",
+          "矿压",
+          "支柱阻力",
+          "离层",
+          "冲击地压",
+          "水文",
+          "涌水",
+          "水位",
+          "地质",
+          "含水层",
+          "地下水",
+          "水质",
+          "透明地质"
+        ]
+      },
+      {
+        "id": "equipment",
+        "title": "机电设备",
+        "desc": "机电、运输设备运行状态",
+        "keywords": [
+          "电流",
+          "电压",
+          "电机",
+          "水泵",
+          "综采",
+          "绞车",
+          "皮带",
+          "输送机",
+          "压风机",
+          "掘进机",
+          "采煤机",
+          "空压机",
+          "供电",
+          "变电所",
+          "开关",
+          "开机率",
+          "矿灯",
+          "架空人车"
+        ]
+      },
+      {
+        "id": "video",
+        "title": "AI视频",
+        "desc": "AI 视频识别（人员/设备/场景图像识别与告警）",
+        "keywords": [
+          "视频",
+          "AI识别",
+          "监控",
+          "抓拍",
+          "图像",
+          "违章识别",
+          "区域入侵"
+        ]
+      },
+      {
+        "id": "location",
+        "title": "人员车辆定位",
+        "desc": "人员定位30个核心接口：井下人员定位数据、区域和基站及部门工种职务人数、时长分布、区域配置、区域人数历史、员工轨迹、超员超时异常、考勤明细与日月统计、出勤人次和时长排行、员工台账聚合及部门职务定义；实时性须核对源时间。",
+        "keywords": [
+          "人员",
+          "入井",
+          "出井",
+          "带班",
+          "领导",
+          "跟班",
+          "持证",
+          "定位",
+          "轨迹",
+          "超员",
+          "超定",
+          "超时",
+          "三违",
+          "车辆",
+          "卡号",
+          "工号",
+          "工种",
+          "职务",
+          "区域人员",
+          "基站附近",
+          "巷道人员",
+          "人员档案",
+          "定位接入"
+        ]
+      },
+      {
+        "id": "hazard",
+        "title": "隐患风险安全管理",
+        "desc": "隐患排查治理与风险分级管控",
+        "keywords": [
+          "隐患",
+          "排查",
+          "整改",
+          "闭环",
+          "风险点",
+          "危险源",
+          "三违",
+          "高风险作业",
+          "双控",
+          "预防"
+        ]
+      },
+      {
+        "id": "production",
+        "title": "生产指标与运营",
+        "desc": "产量、进尺与生产经营指标",
+        "keywords": [
+          "产量",
+          "进尺",
+          "钻尺",
+          "销售",
+          "煤量",
+          "消耗",
+          "单产",
+          "单耗",
+          "生产计划",
+          "掘进",
+          "回采"
+        ]
+      },
+      {
+        "id": "disaster",
+        "title": "灾害预警与安全态势",
+        "desc": "五大自然灾害预警与安全态势",
+        "keywords": [
+          "瓦斯灾害",
+          "火灾",
+          "水害",
+          "顶板灾害",
+          "矿压",
+          "粉尘爆炸",
+          "预警",
+          "安全态势",
+          "风险态势",
+          "融合预警"
+        ]
+      },
+      {
+        "id": "comms",
+        "title": "通讯联络",
+        "desc": "调度通讯、广播、井下通信",
+        "keywords": [
+          "调度通讯",
+          "调度电话",
+          "广播",
+          "井下电话",
+          "无线通讯",
+          "5G",
+          "WIFI",
+          "应急广播",
+          "录音",
+          "通信系统"
+        ]
+      },
+      {
+        "id": "emergency",
+        "title": "应急救援",
+        "desc": "应急预案、救援队伍与指挥处置",
+        "keywords": [
+          "应急救援",
+          "应急预案",
+          "避险路线",
+          "救援队伍",
+          "事故",
+          "应急物资",
+          "安全出口",
+          "响应",
+          "处置",
+          "指挥"
+        ]
+      },
+      {
+        "id": "dataops",
+        "title": "数据质量运维管理",
+        "desc": "数据质量与系统运维",
+        "keywords": [
+          "数据质量",
+          "通讯中断",
+          "数据异常",
+          "运维",
+          "检修记录",
+          "校准",
+          "调优"
+        ]
+      },
+      {
+        "id": "_resolve",
+        "title": "主数据ID解析",
+        "desc": "名称→内部ID：煤矿/人员/部门/地址/监测点/监测点类型/业务系统七类字典",
+        "keywords": [
+          "ID",
+          "解析",
+          "煤矿Id",
+          "人员Id",
+          "部门Id",
+          "地址Id",
+          "监测点Id",
+          "测点Id",
+          "业务系统Id"
+        ],
+        "exposed": false
+      }
+    ],
+    "methods": [
+      {
+        "action": "list",
+        "url": "/MasterData/UnitInfo/GetUnitInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "detail",
+        "url": "/MasterData/UnitInfo/GetOneUnitDetailInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "stats",
+        "url": "/MasterData/UnitInfo/GetUnitInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "face-list",
+        "url": "/MasterData/FaceInfo/GetWorkingFaceInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "face-detail",
+        "url": "/MasterData/FaceInfo/GetWorkingFaceInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "face-stats",
+        "url": "/MasterData/FaceInfo/GetWorkingFaceInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "drivage-face-list",
+        "url": "/MasterData/FaceInfo/GetDrivageFaceInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "drivage-face-detail",
+        "url": "/MasterData/FaceInfo/GetDrivageFaceInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "drivage-face-stats",
+        "url": "/MasterData/FaceInfo/GetDrivageFaceInfo",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "scene-list",
+        "url": "/MasterData/BasicData/SceneManage_Data",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "seam-list",
+        "url": "/Base/Mine_CoalSeam/Query",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "seam-detail",
+        "url": "/Base/Mine_CoalSeam/Query",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "seam-stats",
+        "url": "/Base/Mine_CoalSeam/Query",
+        "domains": [
+          "mine"
+        ]
+      },
+      {
+        "action": "list-now",
+        "url": "/Base/SafeM_Hazard/QueryNowGeneral",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-by-date",
+        "url": "/Base/SafeM_Hazard/QueryGeneral",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "count",
+        "url": "/Base/SafeM_Hazard/StaGeneralNumber",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "hotword",
+        "url": "/Base/SafeM_Hazard/StaGeneralHotWord",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "segment-word",
+        "url": "/Base/SafeM_Hazard/QuerySegmentWordGeneral",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "count-by-source",
+        "url": "/Base/SafeM_Hazard/StaHazardGeneralBySource",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "detail",
+        "url": "/Base/SafeM_Hazard/QueryOneGeneralDetail",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-now-serious",
+        "url": "/Base/SafeM_Hazard/QueryNowSerious",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-serious",
+        "url": "/Base/SafeM_Hazard/QuerySerious",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "detail-serious",
+        "url": "/Base/SafeM_Hazard/QueryOneSeriousDetail",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "count-serious-by-duration",
+        "url": "/Base/SafeM_Hazard/StaSeriousNumByDuration",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "similarity-stat",
+        "url": "/Base/SafeM_Hazard/StaGeneralRepeatHazard_RA",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "similarity-detail",
+        "url": "/Base/SafeM_Hazard/QueryGeneralSimilarityDetail",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-source",
+        "url": "/Base/SafeM_HazardSource/Query",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-type",
+        "url": "/Base/SafeM_HazardType/Query",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-high-risk-work",
+        "url": "/Base/SafeM_HighRiskWork/Query",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-high-risk-work-type",
+        "url": "/Base/SafeM_HighRiskWork/QueryType",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-high-risk-work-info",
+        "url": "/SafetyManagement/HighRiskWork/GetHighRiskWorkInfo",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "count-high-risk-work-by-unit-type",
+        "url": "/Base/SafeM_HighRiskWork/StaNumByUnitAndType",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "count-high-risk-work-by-duration",
+        "url": "/Base/SafeM_HighRiskWork/StaNumByTimeSpan",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-risk-type",
+        "url": "/Base/SafeM_RiskType/Query",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-risk-point",
+        "url": "/SafetyManagement/RiskPoint/GetRiskPointList",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "detail-risk-point",
+        "url": "/SafetyManagement/RiskPoint/GetRiskPointById",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "count-risk-point",
+        "url": "/Base/SafeM_RiskPointInfo/StaRiskPointNumber",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "count-risk-point-by-month",
+        "url": "/Synth/V1/SafeMonthSta",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "list-warning-area-model",
+        "url": "/Base/DWarn_AreaInfo/Query",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "list-realtime-warning-areas",
+        "url": "/Synth/Disaster/GetDWarnRStatus",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "get-warning-location-realtime-detail",
+        "url": "/Synth/Disaster/GetOneDWarnRStatus",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "list-warning-history-records",
+        "url": "/Synth/Disaster/GetDWarnHisWarnRecordV1",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "list-warning-history-level-counts",
+        "url": "/Synth/Disaster/GetDWarnRecordDetailHisSta",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "derive-warning-level-timeline",
+        "url": "/Synth/Disaster/GetDWarnRecordDetailHisSta",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "get-warning-area-model-rule",
+        "url": "/Synth/Disaster/GetDWarnAreaModel",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "fire-mine-warning-stats",
+        "url": "/internal/fire/mine-warning-stats",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "fire-mine-monitoring-stats",
+        "url": "/internal/fire/mine-monitoring-stats",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "unit",
+        "url": "/MasterData/UnitInfo/Combobox_UnitInfo",
+        "toolName": "resolve_unit_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "staff",
+        "url": "/MasterData/StaffInfo/Combobox_GetStaffBaseInfo",
+        "toolName": "resolve_staff_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "depart",
+        "url": "/Base/Staff_DepartList/QueryComboData",
+        "toolName": "resolve_depart_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "address",
+        "url": "/Base/Mine_Address/QueryList",
+        "toolName": "resolve_address_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "point",
+        "url": "/Base/Dev_PointInfo/QueryBaseInfo",
+        "toolName": "resolve_point_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "mValueType",
+        "url": "/Base/Base_MValueType/Query",
+        "toolName": "resolve_value_type_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "subsystem",
+        "url": "/Base/Base_SubSystemInfo/Query",
+        "toolName": "resolve_subsystem_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "devClass",
+        "url": "/MasterData/MDevClass/GetMDevClassInfo",
+        "toolName": "resolve_dev_class_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "devClassProp",
+        "url": "/MasterData/MDevClass/GetMDevClassPropInfo",
+        "toolName": "resolve_dev_class_prop_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "exceptReason",
+        "url": "/Base/Base_MExceptReason/Query",
+        "toolName": "resolve_except_reason_id",
+        "domains": [
+          "_resolve"
+        ]
+      },
+      {
+        "action": "device-groups",
+        "url": "/BroadcastMonitor/BroadcastMDevice/GetDeviceGroupInfo",
+        "domains": [
+          "comms"
+        ]
+      },
+      {
+        "action": "realtime",
+        "url": "/BroadcastMonitor/BroadcastMReal/GetPointRealDataBroadcast",
+        "domains": [
+          "comms"
+        ]
+      },
+      {
+        "action": "phonebook",
+        "url": "/BroadcastMonitor/BroadcastMDevice/GetTelPhonebookInfo",
+        "domains": [
+          "comms"
+        ]
+      },
+      {
+        "action": "call-records",
+        "url": "/BroadcastMonitor/BroadcastMDevice/GetTelCallRecordInfo",
+        "domains": [
+          "comms"
+        ]
+      },
+      {
+        "action": "device-prop-stats",
+        "url": "/Base/Dev_PointInfo/StaDevicePropCount",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "devclass-search",
+        "url": "/MasterData/MDevClass/GetMDevClassInfo",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "collect-status",
+        "url": "/OM/OM/RealDataTransmitSubSysStatus_Data_FromRedis",
+        "domains": [
+          "dataops"
+        ]
+      },
+      {
+        "action": "network-status",
+        "url": "/OM/OM/GetNetworkRealStatus",
+        "domains": [
+          "dataops"
+        ]
+      },
+      {
+        "action": "points",
+        "url": "/Base/Dev_PointInfo/QueryBaseInfo",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "stats",
+        "url": "/Base/Dev_PointInfo/QueryBaseInfo",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-def-list",
+        "url": "/Monitor/MPoint/GetPointInfo",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-def-scope",
+        "url": "/Monitor/MPoint/GetPointInfo",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-def-detail",
+        "url": "/Monitor/MPoint/GetPointInfo",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-def-history",
+        "url": "/Monitor/MPoint/GetPointModifyRecord",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-link-rela",
+        "url": "/Monitor/MReal/GetOnePointLinkRelaData",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-count-by-unit-type",
+        "url": "/Base/Dev_PointInfo/StaNowNumByUnitMValueType",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-count-tree",
+        "url": "/Monitor/MPoint/GetPointNumByMValueType",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "alarm-detail",
+        "url": "/Monitor/MHis/GetPointHisExRecord",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ],
+        "fieldUnits": {
+          "ExTime": "秒",
+          "MaxValue": {
+            "column": "Unit"
+          },
+          "MinValue": {
+            "column": "Unit"
+          },
+          "AvgValue": {
+            "column": "Unit"
+          },
+          "UAlarm": {
+            "column": "Unit"
+          },
+          "UCut": {
+            "column": "Unit"
+          }
+        }
+      },
+      {
+        "action": "exception-sta",
+        "url": "/Monitor/MHis/GetMValueTypeAlarmSta",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "analog-sta",
+        "url": "/Monitor/MHis/GetStaRecord",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "run-record",
+        "url": "/Monitor/MHis/GetRunRecord",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-trend",
+        "url": "/Monitor/MHis/GetStaRecord",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "rate-chart",
+        "url": "/Monitor/MChart/GetRateChartData",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-max-avg",
+        "url": "/Base/Dev_HisStaRecord/QueryPointMaxAvgValue",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "list-feedback-exception",
+        "url": "/SafeMonitor/SafeMHis/GetFeedbackExRecord",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "point-summary-by-unit",
+        "url": "/Base/Dev_PointInfo/Sta1001InfoByUnit",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "point-control-rela",
+        "url": "/SafeMonitor/SafeMPoint/GetOnePointControlRelaData",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "calibration-real",
+        "url": "/SafeMonitor/SafeMReal/GetDeviceCalibrationReal",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "calibration-history",
+        "url": "/SafeMonitor/SafeMHis/GetFindDeviceCalibrationHis",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "sensor-last-calibration",
+        "url": "/Base/Dev_HisPointExcept/Query1001LastDebugTime",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-evaluation-scope",
+        "url": "/Base/Mine_Address/QueryTree",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-address-tree",
+        "url": "/Base/Mine_Address/QueryTree",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-coal-seam",
+        "url": "/Base/Mine_CoalSeam/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-face-info",
+        "url": "/MasterData/FaceInfo/GetWorkingFaceInfo",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-evaluation-criteria",
+        "url": "/Base/GasExtract_EvCriteria/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-criteria-detail",
+        "url": "/Base/GasExtract_EvCriteriaDetail/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-evaluation-areas",
+        "url": "/Base/GasExtract_EvArea/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-evaluation-units",
+        "url": "/Base/GasExtract_EvUnit/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-unit-live-record",
+        "url": "/Base/GasExtract_EvUnit/QueryEvUnitRealRecord",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-evaluation-history",
+        "url": "/Base/GasExtract_EvHisResult/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-evaluation-result",
+        "url": "/Base/GasExtract_EvResult/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-area-summary",
+        "url": "/Base/GasExtract_EvResult/QueryEvAreaSummary",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-base-conditions",
+        "url": "/Base/GasExtract_BaseConJudge/QueryByUnit",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-drill-design",
+        "url": "/Base/GasExtract_DrillDesInfo/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-drill-process",
+        "url": "/Base/GasExtract_DrillProcessRecord/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-fault-diagnosis",
+        "url": "/Base/GasExtract_FaultDiagRecord/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-measured-gas",
+        "url": "/Base/GasExtract_MeasureGasRecord/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-monitor",
+        "url": "/Base/GasExtract_Monitor/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-drainage-statistics",
+        "url": "/Base/GasExtract_HisStaRecord/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "extraction-unit-flow",
+        "url": "/OM/LObject/QueryLinkPointData_Tree",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "point-trend-warning",
+        "url": "/Monitor/MReal/GetPointTrendWarningData",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "point-chart-data",
+        "url": "/Base/Dev_HisRecord/QueryChartData",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "device-adjustment",
+        "url": "/Base/GasInspect_DeviceAdjustInfo/Query",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "methane-correlation",
+        "url": "/Monitor/MHis/GetStaRecord",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "gas-emission",
+        "url": "/Monitor/MHis/GetStaRecord",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "sensor-prediction",
+        "url": "/Base/Dev_HisRecord/QueryChartData",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "external-query",
+        "url": "/external/gas-warning-qa",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "workface-risk-screen",
+        "url": "/Monitor/MReal/GetPointRealData2",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "mine-monitoring-summary",
+        "url": "/internal/gas/mine-monitoring-summary",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "point-anomaly-history",
+        "url": "/internal/gas/point-anomaly-history",
+        "domains": [
+          "gas"
+        ]
+      },
+      {
+        "action": "run-rate-24h",
+        "url": "/Synth/V1/SafeHome_StaticData_runRate",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "water-dump-analysis",
+        "url": "/Synth/Decision/GetWaterDumpAnalysis",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "point-realtime",
+        "url": "/Monitor/MReal/GetPointRealData2",
+        "domains": [
+          "gas",
+          "geology",
+          "equipment",
+          "video",
+          "location",
+          "disaster",
+          "comms",
+          "dataops"
+        ]
+      },
+      {
+        "action": "list-underground-staff",
+        "url": "/StaffOrient/Real/GetStaffRealData",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-realtime-area-staff",
+        "url": "/StaffOrient/Real/GetStaffAreaRealData",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-staff-near-point",
+        "url": "/StaffOrient/Real/FindPointNearStaff",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-realtime-area-staff-counts",
+        "url": "/StaffOrient/Real/StaAreaRealStaffCount",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-realtime-point-staff-counts",
+        "url": "/StaffOrient/Real/StaPointStaffCount",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-realtime-department-staff-counts",
+        "url": "/StaffOrient/Real/StaDepartStaffCount",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-realtime-duty-staff-counts",
+        "url": "/StaffOrient/Real/StaDutyStaffNum",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-realtime-job-staff-counts",
+        "url": "/StaffOrient/Real/StaJobStaffNum",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-realtime-underground-duration-counts",
+        "url": "/StaffOrient/Real/StaTimeSpanStaffNum",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-location-area-definitions",
+        "url": "/StaffOrient/Config/GetAreaBaseInfo",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-location-area-point-mappings",
+        "url": "/StaffOrient/Config/GetAreaManagerPoint",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-area-staff-count-history",
+        "url": "/StaffOrient/His/OrientHisData",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-staff-history-track",
+        "url": "/StaffOrient/His/GetOneStaffTrackDetail",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-overcapacity-area-staff",
+        "url": "/StaffOrient/Real/GetAreaOverPeopleRealData",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-staff-exception-records",
+        "url": "/StaffOrient/Real/FindOvertimeExceptionDetailPro",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-overcapacity-areas",
+        "url": "/StaffOrient/Real/FindAreaOverReal",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-attendance-records",
+        "url": "/StaffOrient/Check/GetCheckRecordDetail",
+        "domains": [
+          "location"
+        ],
+        "fieldUnits": {
+          "StopLong": "秒"
+        }
+      },
+      {
+        "action": "get-monthly-attendance-detail",
+        "url": "/StaffOrient/Check/CheckCountInfo",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-daily-attendance-stats",
+        "url": "/StaffOrient/Check/StaOneDay_Data",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-monthly-attendance-stats",
+        "url": "/StaffOrient/Check/StaOneMonth_Data",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "get-attendance-visit-count",
+        "url": "/Base/Orient_StaffCheckDetail/StaCheckNumber",
+        "domains": [
+          "location"
+        ],
+        "fieldUnits": {
+          "attendanceVisits": "人次"
+        }
+      },
+      {
+        "action": "list-daily-attendance-counts",
+        "url": "/Base/Orient_StaffCheckDetail/StaCheckNumberByDays",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-attendance-duration-ranking",
+        "url": "/Synth/Staff/StaffCheckRanking",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-daily-attendance-duration-stats",
+        "url": "/Synth/Staff/StaffOrientStaByDay",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-mine-staff-ledger-stats",
+        "url": "/Base/Staff_StaffInfo/StaUnitStaffNumber",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-department-staff-ledger-counts",
+        "url": "/Base/Staff_StaffInfo/StaByDepart",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-job-staff-ledger-counts",
+        "url": "/Base/Staff_StaffInfo/StaByJob",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-staff-duty-dictionary",
+        "url": "/MasterData/StaffInfo/GetStaffDutyInfo",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-staff-department-definitions",
+        "url": "/MasterData/StaffInfo/GetStaffDepartInfoList",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "list-staff-duty-type-definitions",
+        "url": "/MasterData/StaffInfo/GetDutyTypes",
+        "domains": [
+          "location"
+        ]
+      },
+      {
+        "action": "pump-water-pump-room-combox",
+        "url": "/EquipMonitor/WaterPump/GetWaterPumpRoom_Combox",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-point-real-datas",
+        "url": "/Monitor/MReal/GetPointRealDatas",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-water-pump-sum",
+        "url": "/AI/Api/GetWaterPumpSum",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-disaster-warning-status",
+        "url": "/Synth/Disaster/GetDWarnRStatus",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-area-real-staff-count",
+        "url": "/StaffOrient/Real/StaAreaRealStaffCount",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-water-pump-real-data",
+        "url": "/Customize/AISupport/WaterPumpRealData",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-water-pump-gate-valve-status",
+        "url": "/Customize/AISupport/WaterPumpGateValveStatus",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-point-trend-warning-data",
+        "url": "/Customize/AISupport/PointTrendWarningData",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-query-chart-data",
+        "url": "/Customize/AISupport/QueryChartData",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-exception-duration-stats",
+        "url": "/Customize/AISupport/StaExceptByDuration",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-exception-type-stats",
+        "url": "/Customize/AISupport/StaHisExceptByType",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-exception-detail",
+        "url": "/Customize/AISupport/HisExceptDetail",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-his-run-record",
+        "url": "/Customize/AISupport/HisRunRecord",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-water-pump-run-summary",
+        "url": "/Customize/AISupport/WaterPumpRunSummary",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-water-pump-peak-cut-analysis",
+        "url": "/Customize/AISupport/WaterPumpPeakCutAnalysis",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-pump-room-drainage-chart-analysis",
+        "url": "/Customize/AISupport/GetPumpRoomDrainageChartAnaData",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-water-dump-analysis",
+        "url": "/Customize/AISupport/WaterDumpAnalysis",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-water-pump-inspection-info",
+        "url": "/Customize/AISupport/WaterPumpInspectionInfo",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-maintenance-monthly-stats",
+        "url": "/Customize/AISupport/MaintenanceMonthlyStats",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-fault-category-stats",
+        "url": "/Customize/AISupport/FaultCategoryStats",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-maintenance-record-detail",
+        "url": "/Customize/AISupport/MaintenanceRecordDetail",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-spare-parts-inventory",
+        "url": "/Customize/AISupport/SparePartsInventory",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-water-pump-realtime-monitor",
+        "url": "/Customize/AISupport/WaterPumpRealTimeMonitor",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-realtime-condition",
+        "url": "/internal/pump/pump-realtime-condition",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-alarm-history",
+        "url": "/internal/pump/pump-alarm-history",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-run-condition",
+        "url": "/internal/pump/pump-run-condition",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-start-stop-condition",
+        "url": "/internal/pump/pump-start-stop-condition",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pump-maintenance-condition",
+        "url": "/internal/pump/pump-maintenance-condition",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "pressure-exceptions",
+        "url": "/Monitor/MHis/GetPointHisExRecord",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-point-status",
+        "url": "/PresMonitor/PMReal/SummaryPointsStatus",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-average-resistance",
+        "url": "/AI/API/GetZJAVGData",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-support-cycles",
+        "url": "/PresMonitor/His/GetHCycleChart_Data",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-support-settings",
+        "url": "/PresMonitor/Bracket/GetWorkFaceSet",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-face-events",
+        "url": "/PresMonitor/His/GetHisAComming_Data",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-support-events",
+        "url": "/PresMonitor/His/GetHisHComming",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-support-history",
+        "url": "/PresMonitor/His/GetSupportStressByAddrId",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-realtime",
+        "url": "/Monitor/MReal/GetPointRealDatas",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-roadway-history",
+        "url": "/Monitor/MHis/GetStaRecord2",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "pressure-warnings",
+        "url": "/Synth/Disaster/GetDWarnRStatus",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "pressure-indicators",
+        "url": "/Synth/Disaster/GetDWarnRStatusByAddrId",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "pressure-warning-detail",
+        "url": "/Synth/Disaster/FindDWarnMiddleDataDetail_Data",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "pressure-advance",
+        "url": "/PMDispatch/PIndex/GetPT_Actual",
+        "domains": [
+          "production"
+        ]
+      },
+      {
+        "action": "workflow-templates",
+        "url": "/Base/OM_Workflow/Query",
+        "domains": [
+          "emergency"
+        ]
+      },
+      {
+        "action": "workflow-template-detail",
+        "url": "/Synth/WorkFlow/GetOneWorkflowDetail",
+        "domains": [
+          "emergency"
+        ]
+      },
+      {
+        "action": "pressure-mine-overview-stats",
+        "url": "/internal/mine-pressure/overview-stats",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "pressure-mine-point-stats",
+        "url": "/internal/mine-pressure/point-stats",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "situation-scores",
+        "url": "/Base/DWarn_RealData/QueryOneSituationIndexScore",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-key-areas",
+        "url": "/AI/Api/GetDWarnRStatusOfKeyAreas",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-gas-trends",
+        "url": "/Monitor/MReal/GetPointTrendWarningData",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-point-realtime",
+        "url": "/Monitor/MReal/GetPointRealData2",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-alarm-detail",
+        "url": "/Monitor/MHis/GetPointHisExRecord",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-exception-sta",
+        "url": "/Monitor/MHis/GetMValueTypeAlarmSta",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-risk-points",
+        "url": "/SafetyManagement/SimpleRiskPoint/GetNowRiskPointDetail",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "situation-open-hazards",
+        "url": "/SafetyManagement/SimpleHazard/GetNowHazardGeneralDetail",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "situation-hazard-categories",
+        "url": "/Synth/V1/SafeHome_StaticData_hazardSta",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "situation-overview-stats",
+        "url": "/internal/mine-safety/situation-overview-stats",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-key-area-stats",
+        "url": "/internal/mine-safety/situation-key-area-stats",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-topic-stats",
+        "url": "/internal/mine-safety/situation-topic-stats",
+        "domains": [
+          "disaster"
+        ]
+      },
+      {
+        "action": "situation-warning-stats",
+        "url": "/internal/mine-safety/situation-warning-stats",
+        "domains": [
+          "equipment"
+        ]
+      },
+      {
+        "action": "situation-management-stats",
+        "url": "/internal/mine-safety/situation-management-stats",
+        "domains": [
+          "hazard"
+        ]
+      },
+      {
+        "action": "water-realtime-list",
+        "url": "/Monitor/MReal/GetPointRealData2",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-point-realtime",
+        "url": "/Monitor/MReal/GetPointRealData2",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-point-definitions",
+        "url": "/Monitor/MPoint/GetPointInfo",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-realtime-warnings",
+        "url": "/Synth/Disaster/GetDWarnRStatus",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-run-record",
+        "url": "/Monitor/MHis/GetRunRecord",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-history-exceptions",
+        "url": "/Monitor/MHis/GetPointHisExRecord",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-area-warning-history",
+        "url": "/Synth/Disaster/GetDWarnHisWarnRecordV1",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-raw-history",
+        "url": "/Base/Dev_HisRecord/QueryChartData",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-hourly-history",
+        "url": "/Base/Dev_HisStaRecord/QueryChartData",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-warning-areas",
+        "url": "/Synth/Disaster/GetDWarnAreaInfo",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-working-faces",
+        "url": "/MasterData/FaceInfo/GetWorkingFaceInfo",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-pump-tests",
+        "url": "/Others/HdyGeololgy/Hdy_PumpTestResult_Data",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-drill-index",
+        "url": "/Others/TransGeololgy/DrillIndex_Data",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-drill-geology",
+        "url": "/Others/TransGeololgy/DrillData_Data",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-monitoring-stats",
+        "url": "/internal/hydrology/water-monitoring-stats",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-realtime-warning-stats",
+        "url": "/internal/hydrology/water-realtime-warning-stats",
+        "domains": [
+          "geology"
+        ]
+      },
+      {
+        "action": "water-period-review",
+        "url": "/internal/hydrology/water-period-review",
+        "domains": [
+          "geology"
+        ]
+      }
+    ],
+    "sourceId": "control-platform",
+    "title": "管控平台",
+    "kind": "webapi"
+  }
+}

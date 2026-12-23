@@ -1,0 +1,18 @@
+{
+  "name": "@coal/control-platform-access",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/public.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "zod": "3.25.76",
+    "zod-to-json-schema": "3.25.1",
+    "yaml": "2.9.1"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

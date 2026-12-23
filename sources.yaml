@@ -1,0 +1,5 @@
+# 数据源声明（仅标识信息；域归属由 methods 库的 domain 分组推导，不在此声明 provides）
+# sourceId 是工具前缀与 MCP 分组的唯一事实来源：MCP 分组=sourceId，工具名=mcp__<sourceId>__<tool>。
+sourceId: control-platform
+title: 管控平台
+kind: webapi
